@@ -1,0 +1,13 @@
+rule_id,dimension,severity,rule,applies_to,fails_when,proposed_owner,proposed_action
+C1,Completeness,High,Every entity has a tax code,TRUE,NOT has_tax_code,Entity (IPA contact person),Provide the tax code
+C2,Completeness,Medium,Every entity has a website,TRUE,NOT has_website,Entity (IPA contact person),Provide the official website
+C3,Completeness,Medium,Every state school has a school code,category_group = 'State schools',NOT has_school_code,Registry manager,Match schools with the Ministry of Education register
+V1,Validity,High,The tax code has a correct check digit,has_tax_code,NOT tax_code_valid,Entity (IPA contact person),Correct the tax code
+V2,Validity,Low,The website is a well-formed address,has_website,NOT website_valid,Entity (IPA contact person),Correct the address; block free text at data entry
+V3,Validity,High,The primary email is a well-formed address,TRUE,NOT email_valid,Entity (IPA contact person),Correct the address
+U1,Uniqueness,High,The IPA code identifies one entity only,TRUE,NOT ipa_code_unique,Registry manager,Merge or recode the duplicates
+U2,Uniqueness,High,The primary email belongs to one entity only,TRUE,email_shared,Registry manager,"Check whether sharing is intended; if not, request a dedicated address"
+K1,Consistency,High,The primary email is a certified address (PEC),TRUE,NOT email_certified,Entity (IPA contact person),Register a certified address
+K2,Consistency,Medium,Category and entity type match the official list,TRUE,NOT category_matches_list,Registry manager,Align with the category list
+K3,Consistency,Medium,Municipality codes match the official ISTAT list,TRUE,NOT municipality_matches_list,Registry manager,Align with the current ISTAT list
+T1,Timeliness,High,The record was updated or verified in the last 6 months,TRUE,record_age <> 'Up to 6 months',Entity (IPA contact person),"Update or confirm the record, starting from the oldest ones"

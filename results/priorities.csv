@@ -1,0 +1,7 @@
+rule_id,severity,rule,failed,proposed_owner,proposed_action
+T1,High,The record was updated or verified in the last 6 months,17579,Entity (IPA contact person),"Update or confirm the record, starting from the oldest ones"
+U2,High,The primary email belongs to one entity only,62,Registry manager,"Check whether sharing is intended; if not, request a dedicated address"
+K1,High,The primary email is a certified address (PEC),54,Entity (IPA contact person),Register a certified address
+C1,High,Every entity has a tax code,1,Entity (IPA contact person),Provide the tax code
+C2,Medium,Every entity has a website,837,Entity (IPA contact person),Provide the official website
+C3,Medium,Every state school has a school code,131,Registry manager,Match schools with the Ministry of Education register

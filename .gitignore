@@ -1,0 +1,6 @@
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+
+# Original files: they contain names and email addresses
+data/raw/
